@@ -4691,7 +4691,7 @@ class PlayState extends MusicBeatState
 					}
 					else
 					{
-						daNote.visible = true;
+						daNote.visible = !(ClientPrefs.middleScroll && !daNote.mustPress);
 						daNote.active = true;
 					}
 
