@@ -3557,6 +3557,13 @@ class PlayState extends MusicBeatState
 			}
 			babyArrow.x -= ((fakeKeyCount / 2) * Note.swagWidth);
 			babyArrow.x += (Note.swagWidth * fakeNotePos);
+			if (ClientPrefs.middleScroll)
+            {
+	         if (player == 1)
+		       babyArrow.x = (FlxG.width / 2) - ((keyCount / 2) * Note.swagWidth) + (Note.swagWidth * i);
+	         else
+		       babyArrow.visible = false;
+            }
 
 			if (player == 1)
 				playerStrums.add(babyArrow);
@@ -4452,6 +4459,8 @@ class PlayState extends MusicBeatState
 							0, 1, 1, -1);
 
 					var receptors:FlxTypedGroup<StrumNote> = (daNote.mustPress ? playerStrums : opponentStrums);
+					if (ClientPrefs.middleScroll && !daNote.mustPress)
+	                daNote.visible = false;
 
 					var receptorPosY:Float = receptors.members[Math.floor(daNote.noteData)].y;
 					var psuedoY:Float = getScrollPos(Conductor.songPosition - daNote.strumTime, daNote.speed);
