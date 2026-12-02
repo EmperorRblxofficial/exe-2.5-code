@@ -163,6 +163,12 @@ class PauseSubState extends MusicBeatSubstate
 		botplayText.visible = PlayState.cpuControlled;
 		add(botplayText);
 
+        practiceText = new FlxText(20, FlxG.height - 40, 0, "PRACTICE MODE", 32);
+        practiceText.scrollFactor.set();
+        practiceText.setFormat(Paths.font('vcr.ttf'), 32);
+        practiceText.visible = PlayState.practiceMode;
+        add(practiceText);
+		
 		blueballedTxt.alpha = 0;
 		levelDifficulty.alpha = 0;
 		levelInfo.alpha = 0;
@@ -223,7 +229,7 @@ class PauseSubState extends MusicBeatSubstate
 		FlxTween.tween(iconP1, {angle: 0}, 0.8, {ease: FlxEase.circOut});
 		FlxTween.tween(timeBar, {alpha: 1}, 0.5, {ease: FlxEase.circOut});
 		cameras = [camThing];
-                #if mobile addVirtualPad(UP_DOWN, A); addVirtualPadCamera(false); #end
+                #if mobile addVirtualPad(UP_DOWN, A_B); addVirtualPadCamera(false); #end
 	}
 
 	override function update(elapsed:Float)
@@ -233,7 +239,9 @@ class PauseSubState extends MusicBeatSubstate
 
 		if(FlxG.keys.justPressed.P #if android || virtualPad.buttonB.justPressed #end)
 			{
-				openSubState(new PracticeSubState(boyfriend.getScreenPosition().x, boyfriend.getScreenPosition().y));
+				PlayState.cpuControlled = !PlayState.cpuControlled;
+                PlayState.usedPractice = true;
+                botplayText.visible = PlayState.cpuControlled;
 				FlxG.sound.play(Paths.sound("secretSound"));
 			}
 
