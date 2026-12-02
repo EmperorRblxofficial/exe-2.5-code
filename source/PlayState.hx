@@ -219,7 +219,7 @@ class PlayState extends MusicBeatState
 	private var startingSong:Bool = false;
 	public var endingSong:Bool = false;
 
-	public static var practiceMode:Bool = false;
+	public static var practiceMode:Bool = true;
 	public static var usedPractice:Bool = false;
 	public static var changedDifficulty:Bool = false;
 	public static var cpuControlled:Bool = false;
@@ -528,7 +528,7 @@ class PlayState extends MusicBeatState
 		if (FlxG.sound.music != null)
 			FlxG.sound.music.stop();
 
-		practiceMode = false;
+		practiceMode = true;
 		// var gameCam:FlxCamera = FlxG.camera;
 		camGame = new FlxCamera();
 		camHUD = new FlxCamera();
